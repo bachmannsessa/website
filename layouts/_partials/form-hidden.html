@@ -1,0 +1,10 @@
+{{- /* gemeinsame versteckte Felder für web3forms. dict: subject, accessKey (optional, sonst params.forms.accessKey) */ -}}
+{{- $key := .accessKey | default site.Params.forms.accessKey -}}
+<input type="hidden" name="access_key" value="{{ $key }}">
+<input type="hidden" name="subject" value="{{ .subject }}">
+<input type="hidden" name="from_name" value="{{ site.Title }} – Website">
+<input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+{{- if not $key }}
+<p class="form__warn">{{ T "formNotConfigured" }}</p>
+{{- end }}
+<p class="form__status" role="status" aria-live="polite" hidden></p>

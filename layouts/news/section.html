@@ -1,0 +1,45 @@
+{{ define "main" }}
+{{- $posts := .RegularPages.ByDate.Reverse }}
+<header class="page-head">
+  <div class="page-head__inner">
+    <p class="eyebrow">{{ site.Title }}</p>
+    <h1>{{ .Title }}</h1>
+    <p class="lead">{{ with .Description }}{{ . }}{{ else }}{{ T "newsIntro" }}{{ end }}</p>
+    {{- $years := slice }}
+    {{- range (after 1 $posts).GroupByDate "2006" }}{{ $years = $years | append .Key }}{{ end }}
+    <nav class="year-nav" aria-label="{{ T "years" }}">
+      {{- range $years }}<a href="#y{{ . }}">{{ . }}</a>{{ end }}
+    </nav>
+  </div>
+</header>
+
+{{- /* latest post, large */}}
+{{- range first 1 $posts }}
+{{- $i := partial "page-image.html" . }}
+<section class="sec sec--tight">
+  <a class="sec__inner news-feature reveal" href="{{ .RelPermalink }}">
+    <div class="news-feature__img">{{ partial "picture.html" (dict "src" $i.src "position" $i.position "sizes" "(max-width: 800px) 100vw, 660px" "loading" "eager") }}</div>
+    <div class="news-feature__text">
+      <p class="eyebrow">{{ T "latestNews" }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+      <h2>{{ .Title }}</h2>
+      <p>{{ .Summary | plainify | htmlUnescape | truncate 320 }}</p>
+      <span class="link-arrow">{{ T "readMore" }}</span>
+    </div>
+  </a>
+</section>
+{{- end }}
+
+{{- /* all other posts by year */}}
+<div class="sec sec--tight sec--years">
+  <div class="sec__inner">
+  {{- range (after 1 $posts).GroupByDate "2006" }}
+    <section class="news-year" id="y{{ .Key }}">
+      <h2 class="news-year__title">{{ .Key }}</h2>
+      <div class="news-cards">
+        {{- range .Pages }}{{ partial "news-card.html" . }}{{ end }}
+      </div>
+    </section>
+  {{- end }}
+  </div>
+</div>
+{{ end }}

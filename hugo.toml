@@ -1,0 +1,127 @@
+baseURL = "https://bachmannsessa.ch/"
+title = "borghirolovini"
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+timeZone = "Europe/Zurich"
+
+[pagination]
+  pagerSize = 10
+
+# News-Beiträge behalten die alten WordPress-URLs: /2026/05/15/titel/
+[permalinks.page]
+  news = "/:year/:month/:day/:contentbasename/"
+
+[markup.goldmark.renderer]
+  unsafe = true # erlaubt HTML (z.B. Karten-iframe) in Markdown
+
+[imaging.webp]
+  quality = 80
+
+[params]
+  # ── Kontakt- und Firmendaten ────────────────────────────────────────────
+  # Werden auf der ganzen Website verwendet (Fusszeile, Kontakt, Startseite,
+  # Impressum, Datenschutzerklärung). Siehe README → "Firmen- und Kontaktdaten".
+  owner = "Beat Bachmann"                 # Name, wie er auf der Website erscheint
+  address = "Borghirolo · 6997 Sessa"     # Kurzadresse (Zeilen mit " · " getrennt)
+  email = "vino@bachmannsessa.ch"
+  phone = ""                              # optional, z.B. "+41 79 123 45 67"
+  # Bild, falls eine Seite kein eigenes "image" hat
+  defaultImage = "images/weine/ALLE-FLASCHEN.jpg"
+  # Karte und Routenlink (Startseite, Abschnitt "Besuch & Kontakt")
+  mapLink = "https://www.google.ch/maps/place/borghirolovini+Beat+Bachmann/@46.0070117,8.825935,17z/data=!3m1!4b1!4m5!3m4!1s0x4785d26f4ac478bd:0xf67c3b57fa03c3ba!8m2!3d46.007008!4d8.828129"
+  mapEmbed = "https://map.geo.admin.ch/embed.html?topic=ech&lang=de&bgLayer=ch.swisstopo.pixelkarte-farbe&layers=ch.swisstopo.zeitreihen,ch.bfs.gebaeude_wohnungs_register,ch.bav.haltestellen-oev,ch.swisstopo.swisstlm3d-wanderwege,KML%7C%7Chttps:%2F%2Fpublic.geo.admin.ch%2Fj1RmnJGRTPOltLL9Xep4MQ&layers_visibility=false,false,false,false,true&layers_timestamp=18641231,,,,&X=96001.00&Y=707624.00&zoom=5"
+  # Altersabfrage beim ersten Besuch anzeigen
+  ageGate = true
+
+  # Hinweis: Unterabschnitte wie [params.company] müssen am Ende von [params] stehen –
+  # alles nach einer [..]-Zeile gehört sonst zu diesem Unterabschnitt.
+  [params.company]                        # rechtliche Angaben (Impressum)
+    name = "Vicon Sagl"
+    careOf = "c/o Beat Bachmann"
+    street = "Borghirolo"
+    zip = "6997"
+    city = "Sessa"
+    country = "Schweiz"
+    seat = "Tresa TI"                     # Sitz laut Handelsregister
+    uid = "CHE-108.532.459"
+    vat = ""                              # MWST-Nummer, falls vorhanden, z.B. "CHE-108.532.459 MWST"
+    responsible = "Beat Bachmann"         # verantwortlich für den Inhalt
+
+  # Formulare (Kontakt + Bestellung) werden über web3forms.com per E-Mail zugestellt.
+  # Access Key auf https://web3forms.com mit der Empfänger-Adresse erstellen und hier eintragen.
+  [params.forms]
+    endpoint = "https://api.web3forms.com/submit"
+    accessKey = "cc7c4c4a-de19-41eb-901a-c8f18bb38b38"
+    # Optional: eigener Key für das Bestellformular (leer = accessKey oben gilt für beide Formulare)
+    accessKeyOrder = "0315d5fa-0e9f-429b-b514-2490c8f0d1e6"
+
+[languages]
+  [languages.de]
+    label = "Deutsch"
+    locale = "de-CH"
+    contentDir = "content/de"
+    weight = 1
+    [[languages.de.menus.main]]
+      name = "News"
+      pageRef = "/news"
+      weight = 10
+    [[languages.de.menus.main]]
+      name = "Bestellung"
+      pageRef = "/bestellung"
+      weight = 20
+    [[languages.de.menus.main]]
+      name = "Geschichte"
+      pageRef = "/geschichte"
+      weight = 30
+    [[languages.de.menus.main]]
+      name = "Rebsorten"
+      pageRef = "/rebsorten"
+      weight = 40
+    [[languages.de.menus.main]]
+      name = "Böden"
+      pageRef = "/boden"
+      weight = 50
+    [[languages.de.menus.main]]
+      name = "Weine"
+      pageRef = "/weine"
+      weight = 60
+    [[languages.de.menus.main]]
+      name = "Kontakt"
+      pageRef = "/kontakt"
+      weight = 70
+
+  [languages.it]
+    label = "Italiano"
+    locale = "it-CH"
+    contentDir = "content/it"
+    weight = 2
+    [[languages.it.menus.main]]
+      name = "Novità"
+      pageRef = "/news"
+      weight = 10
+    [[languages.it.menus.main]]
+      name = "Ordinazione"
+      pageRef = "/ordinazione"
+      weight = 20
+    [[languages.it.menus.main]]
+      name = "Storia"
+      pageRef = "/storia"
+      weight = 30
+    [[languages.it.menus.main]]
+      name = "Tipi di vite"
+      pageRef = "/tipi-di-vite"
+      weight = 40
+    [[languages.it.menus.main]]
+      name = "Terreno"
+      pageRef = "/terreno"
+      weight = 50
+    [[languages.it.menus.main]]
+      name = "Vini"
+      pageRef = "/vini"
+      weight = 60
+    [[languages.it.menus.main]]
+      name = "Contatto"
+      pageRef = "/contatto"
+      weight = 70

@@ -1,0 +1,101 @@
+{{- $lang := site.Language.Lang -}}
+{{- $d := hugo.Data.weine -}}
+<form class="form order" method="post" action="{{ site.Params.forms.endpoint }}" data-ajax data-order
+      data-msg-sending="{{ T "sending" }}" data-msg-sent="{{ T "orderSent" }}" data-msg-error="{{ T "sendError" }}"
+      data-msg-empty="{{ T "orderEmpty" }}" data-shipping="{{ $d.versand_pro_karton }}"
+      data-bottle-one="{{ T "bottleOne" }}" data-bottle-other="{{ T "bottles" }}" data-box-one="{{ T "boxOne" }}" data-box-other="{{ T "boxOther" }}"
+      data-box-warn-one="{{ T "boxWarnOne" }}" data-box-warn-other="{{ T "boxWarnOther" }}">
+  {{ partial "form-hidden.html" (dict "subject" (T "orderSubject") "accessKey" site.Params.forms.accessKeyOrder) }}
+  <p class="form__hint" data-cart-empty hidden>{{ T "cartEmpty" }}</p>
+  <input type="hidden" name="Bestellung" value="">
+  <input type="hidden" name="Total" value="">
+  <input type="hidden" name="Sprache" value="{{ $lang }}">
+
+  {{- range $d.gruppen }}
+  <fieldset class="order__group">
+    <legend>{{ index .titel $lang }}</legend>
+    {{- range .weine }}
+    {{- $page := partial "page-by-key.html" (printf "weine/%s" .id) }}
+    {{- $img := .bild }}{{ with $page }}{{ $img = (partial "page-image.html" .).src }}{{ end }}
+    <div class="order__row{{ if .ausverkauft }} is-soldout{{ end }}">
+      <div class="order__thumb">
+        {{- if $img }}{{ partial "picture.html" (dict "src" $img "sizes" "64px" "widths" (slice 160 320) "position" "50% 62%" "alt" .name) }}
+        {{- else }}<span aria-hidden="true">{{ substr .name 0 1 }}</span>{{ end }}
+      </div>
+      <div class="order__wine">
+        <strong>{{ with $page }}<a href="{{ .RelPermalink }}">{{ end }}{{ .name }}{{ with $page }}</a>{{ end }}</strong>
+        <span>{{ .beschreibung }}</span>
+      </div>
+      <div class="order__price">CHF {{ lang.FormatNumber 2 .preis }} <small>/ {{ .inhalt }}</small></div>
+      <div class="order__qty">
+        {{- if .ausverkauft }}<em>{{ T "soldOut" }}</em>{{ else }}
+        <div class="qty">
+          <button type="button" class="qty__btn" data-step="-1" aria-label="{{ .name }}: {{ T "less" }}">−</button>
+          <input type="number" min="0" max="999" step="1" inputmode="numeric" placeholder="0" aria-label="{{ .name }} – {{ T "quantity" }}"
+                 data-id="{{ .id }}" data-wine="{{ .name }}" data-price="{{ .preis }}" data-volume="{{ .inhalt }}">
+          <button type="button" class="qty__btn" data-step="1" aria-label="{{ .name }}: {{ T "more" }}">+</button>
+        </div>
+        <button type="button" class="qty__box" data-step="6">{{ T "addBox" }}</button>
+        {{- end }}
+      </div>
+    </div>
+    {{- end }}
+  </fieldset>
+  {{- end }}
+
+  <div class="order__total">
+    <div class="order__sums">
+      <span>{{ T "wine" }} <b data-wine-total>CHF 0.00</b></span>
+      <span>+ {{ T "shipping" }} <b data-shipping-total>CHF 0.00</b> <small>(<span data-boxes>0</span> <span data-boxes-label>{{ T "boxOther" }}</span> à CHF {{ $d.versand_pro_karton }})</small></span>
+      <span class="order__grand">= {{ T "total" }} <strong data-total>CHF 0.00</strong></span>
+    </div>
+    <small class="order__box-warn" data-box-warn hidden></small>
+    <div class="order__total-foot">
+      <small><span data-bottles>0</span> <span data-bottles-label>{{ T "bottles" }}</span><span class="info"> · {{ T "shippingInfo" }}</span></small>
+      <button type="button" class="order__clear" data-clear data-confirm="{{ T "clearConfirm" }}" hidden>{{ T "clearCart" }}</button>
+    </div>
+  </div>
+
+  <fieldset>
+    <legend>{{ T "billingAddress" }}</legend>
+    <div class="form__grid">
+      <label class="span-2">{{ T "salutation" }}
+        <select name="Anrede"><option value="">{{ T "choose" }}</option><option>{{ T "mr" }}</option><option>{{ T "mrs" }}</option><option>{{ T "diverse" }}</option></select>
+      </label>
+      <label>{{ T "firstName" }} *<input type="text" name="Vorname" required autocomplete="given-name"></label>
+      <label>{{ T "name" }} *<input type="text" name="Name" required autocomplete="family-name"></label>
+      <label class="span-2">{{ T "address" }} *<input type="text" name="Adresse" required autocomplete="street-address"></label>
+      <label>{{ T "zip" }} *<input type="text" name="PLZ" required autocomplete="postal-code" inputmode="numeric"></label>
+      <label>{{ T "city" }} *<input type="text" name="Ort" required autocomplete="address-level2"></label>
+      <label>{{ T "email" }} *<input type="email" name="email" required autocomplete="email"></label>
+      <label>{{ T "phone" }}<input type="tel" name="Telefon" autocomplete="tel"></label>
+      <label class="span-2">{{ T "comments" }}<textarea name="Bemerkungen" rows="4"></textarea></label>
+    </div>
+    <label class="check"><input type="checkbox" name="AGB_und_18_Jahre" value="ja" required> {{ T "acceptTerms" }}</label>
+  </fieldset>
+  {{- with partial "page-by-key.html" "datenschutz" }}
+  <p class="form__legal">{{ T "privacyNote" (dict "url" .RelPermalink) | safeHTML }}</p>
+  {{- end }}
+  <button class="btn" type="submit">{{ T "order" }}</button>
+</form>
+{{- /* Zusammenfassung nach dem Absenden, von main.js ausgefüllt */}}
+<section class="receipt" data-receipt aria-labelledby="receipt-title" hidden>
+  <h2 id="receipt-title" tabindex="-1">{{ T "receiptTitle" }}</h2>
+  <p>{{ T "orderSent" }}</p>
+  {{- /* entfernen, sobald web3forms eine Bestätigung per E-Mail verschickt (Autoresponder) */}}
+  <p class="form__hint receipt__save">{{ T "receiptSave" }}</p>
+  <p class="receipt__date" data-receipt-date></p>
+  <ul class="receipt__lines" data-receipt-lines></ul>
+  <dl class="receipt__sums">
+    <div><dt>{{ T "wine" }}</dt><dd data-receipt-wine></dd></div>
+    <div><dt>{{ T "shipping" }}</dt><dd data-receipt-shipping></dd></div>
+    <div class="receipt__total"><dt>{{ T "total" }}</dt><dd data-receipt-total></dd></div>
+  </dl>
+  <h3>{{ T "billingAddress" }}</h3>
+  <p class="receipt__text" data-receipt-address></p>
+  <div data-receipt-comments hidden>
+    <h3>{{ T "comments" }}</h3>
+    <p class="receipt__text" data-receipt-comments-text></p>
+  </div>
+  <button type="button" class="btn btn--ghost receipt__print" data-print>{{ T "printOrder" }}</button>
+</section>
