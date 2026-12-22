@@ -24,6 +24,7 @@ hugo --gc --minify           # production build into ./public
 | `i18n/` | UI strings DE/IT. |
 | `hugo.toml` | Config, menus, company data, form settings. |
 | `static/admin/` | Web editor (Sveltia CMS). |
+| `static/favicon.svg`, `favicon.ico`, `apple-touch-icon.png` | Site icon (vine leaf): browser tabs, older browsers, phone home screens. |
 | `scripts/shrink-images.sh` | Shrinks photos and removes metadata (e.g. GPS position) before committing. |
 
 ## Company and contact data
