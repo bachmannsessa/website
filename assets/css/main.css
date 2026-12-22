@@ -483,6 +483,8 @@ section ~ .post__body, .hero + .post__body { padding-top: clamp(40px, 6vw, 72px)
 
 .toast { position: fixed; z-index: 90; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); opacity: 0; transition: opacity .25s, transform .25s;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; max-width: min(560px, calc(100vw - 32px)); padding: 14px 20px; border-radius: 12px; background: #1d1b19; color: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / .25); font-size: .92rem; }
+/* the hidden attribute is overridden by display: flex above – without this the invisible toast catches clicks */
+.toast[hidden] { visibility: hidden; }
 .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
 .toast__link { color: #fff; font-weight: 700; white-space: nowrap; }
 
@@ -573,3 +575,10 @@ section ~ .post__body, .hero + .post__body { padding-top: clamp(40px, 6vw, 72px)
   .has-receipt :is(.nav, .footer, .toast, .post__head, .receipt__print, .receipt__save) { display: none; }
   .has-receipt .receipt { box-shadow: none; padding: 0; }
 }
+
+/* hint for Italian browsers on the German start page */
+.lang-hint { position: fixed; z-index: 80; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); display: flex; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); padding: 8px 8px 8px 20px; border-radius: 12px; background: #1d1b19; color: #fff; box-shadow: 0 10px 30px rgb(0 0 0 / .25); font-size: .92rem; line-height: 1.4; }
+.lang-hint[hidden] { display: none; }
+.lang-hint a { color: #fff; font-weight: 600; }
+.lang-hint button { flex: none; width: 40px; height: 40px; border: 0; border-radius: 8px; background: none; color: #fff; font-size: 1.4rem; line-height: 1; cursor: pointer; }
+.lang-hint button:hover { background: rgb(255 255 255 / .12); }

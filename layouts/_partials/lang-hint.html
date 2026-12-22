@@ -1,0 +1,9 @@
+{{- /* Hinweis auf die italienische Version (nur deutsche Startseite). main.js zeigt ihn, wenn der Browser Italienisch bevorzugt. */ -}}
+{{- if and .IsHome (eq site.Language.Lang "de") }}
+{{- range where .Translations "Language.Lang" "it" }}
+<aside class="lang-hint" id="lang-hint" lang="it" aria-label="Lingua" hidden>
+  <a href="{{ .RelPermalink }}" hreflang="it">Questo sito è disponibile anche in italiano →</a>
+  <button type="button" aria-label="Chiudi">×</button>
+</aside>
+{{- end }}
+{{- end }}

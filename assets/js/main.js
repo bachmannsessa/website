@@ -27,6 +27,14 @@ if (gate && !document.documentElement.classList.contains('age-ok')) {
   });
 }
 
+// Hinweis auf die italienische Version, wenn der Browser Italienisch vor Deutsch bevorzugt
+const langHint = document.getElementById('lang-hint');
+if (langHint) {
+  const preferred = (navigator.languages || [navigator.language]).map((l) => l.slice(0, 2).toLowerCase()).find((l) => l === 'de' || l === 'it');
+  langHint.hidden = preferred !== 'it';
+  langHint.querySelector('button').addEventListener('click', () => { langHint.hidden = true; });
+}
+
 // Bestellformular: Total berechnen
 const chf = (n) => 'CHF ' + n.toFixed(2);
 function orderSummary(form) {

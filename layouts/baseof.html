@@ -9,6 +9,7 @@
     {{- block "main" . }}{{ end }}
   </main>
   {{- partial "footer.html" . }}
+  {{- partial "lang-hint.html" . }}
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>
     <span class="toast__text"></span>
     {{- with partial "page-by-key.html" "bestellung" }}<a class="toast__link" href="{{ .RelPermalink }}">{{ T "checkoutNow" }} →</a>{{ end }}
