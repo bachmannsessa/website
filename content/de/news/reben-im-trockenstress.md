@@ -4,11 +4,12 @@ date: "2019-07-29T18:48:25+02:00"
 translationKey: "news/reben-im-trockenstress"
 image: "/images/news/2019/07/DSC_0321-e1564418587534.jpg"
 ---
-![](/images/2019/07/Meteo-Daten-Sessa-1024x724.jpg)
 
 Das trockene Winterwetter hat sich über das Frühjahr in den Sommer verlängert. Zwar fiel im April der lange ersehnte Regen (rund 190 mm, was überdurchschnittlich ist für diesen Monat), doch danach folgten wieder drei sonnige und sehr trockene Monate Mai bis Juli.
 
 Die im April gepflanzten Jungreben im Ronco (Cabernet Sauvignon) mussten bewässert werden. Sie hätten den Sommer nicht überstanden. Auch die Reben im Cavezze (Merlot und PIWI’s) zeigen teilweise Trockenstress-Symptome. Knapp 500 mm Niederschlag in diesen ersten 7 Monaten sind bei dem sandigen und wenig mächtigen Boden einfach zu wenig. Das schwächt auch die Bäume. Es war eine gewöhnliche Sturmböe, welche die Esche oberhalb des Rebbergs «Secch» entwurzelt und in den Rebberg gefällt hat (Beitragsbild oben)!
+
+![](/images/news/2019/07/Meteo-Daten-Sessa-1024x724.jpg)
 
 Die Reife liegt knapp eine Woche hinter den beiden Vorjahren zurück und entspricht ungefähr dem Jahr 2016. Auf den ersten Blick erstaunt das, aber der Austrieb erfolgte trockenheitsbedingt spät und die Sonnenstunden im Mai bis Juli waren nur durchschnittlich. Das stresst mich aber nicht, die Traubenqualität wird besser, wenn sich die Lese bis gegen Anfang Oktober hinausziehen würde. Und die Reben sind ausserordentlich gesund, der geringe Niederschlag hat vor allem auch die Schadpilze im Zaun gehalten.
 

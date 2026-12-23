@@ -6,6 +6,8 @@ image: "/images/news/2019/04/DSC_0172-e1554668746296.jpg"
 ---
 Nach dem grossen Regen vom Donnerstag, 4. April, – in der Deutschschweiz mit viel Schnee bis in die Niederungen – sind die Rebenknospen aufgebrochen und die Blattentwicklung hat eingesetzt. Der Niederschlag war dringend nötig, in den Monaten Dezember 2018 bis März 2019 sind in Sessa nur gerade 100 mm Regen gefallen. Die Wintermonate sind hier immer sehr trocken, der Regen setzt erfahrungsgemäss frühestens April/Mai ein. In den Sommermonaten tragen oft nur wenige heftige Gewitter zu den teilweise grossen Niederschlagsmengen bei, bevor dann meist im Oktober oder November wieder mehrere Tage mit Niederschlag folgen.
 
+![](/images/news/2019/04/Meteo-Daten-Sessa-1024x724.jpg)
+
 Die Winterarbeiten im Rebberg sind abgeschlossen. Die Pause vor den Frühlingsarbeiten ist nur kurz. Trotzdem Zeit genug, um die beiden UNO und den DUE, Jahrgang 2016, abzufüllen. Unterdessen reift der Wein der letzten beiden Jahre im Keller in den Tanks (2018) und in den Barriques (2017).
 
 Aus den über 30jährigen Merlot-Trauben des Chioso konnte ich erstmals seit dem Umbau wieder selber einen «einfachen» UNO keltern. Der Ausbau in mehrjährigen Barriques hat diesem UNO 2016 zu einer schönen Reife verholfen, die seine charakteristische, frisch-fruchtige «Chioso-Aromatik»gut unterstützt. Der UNO Barrique, ein reiner Merlot aus dem Rebberg «Valle», hat dank der Reifung in neuen Eichenfässern kräftigere Holznoten, die sich mit der dichteren Struktur der Weine aus dieser Lage gut vertragen.

@@ -7,6 +7,8 @@ Il clima invernale secco si è esteso dalla primavera all’estate. Benché la l
 
 Le giovani viti piantate in aprile a Ronco (con l’aggiunta di Cabernet Sauvignon) hanno dovuto essere annaffiate. Non sarebbero sopravvissute all’estate. Anche i vitigni di Cavezze (Merlot e PIWI) presentano parzialmente sintomi di stress dovuto alla siccità. Ci sono state quasi 500 mm di precipitazioni in questi primi 7 mesi, ma sono semplicemente troppo poco per il terreno sabbioso e non molto spesso. Questo indebolisce anche gli alberi, è stata solo una comune folata di vento che ha sradicato il frassino e l’ha riversato nel vigneto (foto sopra).
 
+![](/images/news/2019/07/Meteo-Daten-Sessa-1024x724.jpg)
+
 La maturazione è appena inferiore a una settimana rispetto ai due anni precedenti e corrisponde all’incirca all’anno 2016. A prima vista questo è sorprendente, ma il germogliamento è stato in ritardo a causa della siccità e le ore di sole da maggio a luglio sono risultate solo nella media. Ma questo non mi stressa, la qualità dell’uva sarà migliore se la vendemmia durerà fino all’inizio di ottobre. E le viti sono estremamente sane, le scarse precipitazioni hanno trattenuto i funghi nocivi nella recinzione.
 
 Oltre a falciare e culminare, ora è tempo di togliere le foglie e i frutti. Le viti danno frutti abbondanti. Per mantenere l’alta qualità che ho raggiunto finora, taglierò circa un terzo delle uve.

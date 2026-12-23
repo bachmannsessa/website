@@ -5,11 +5,9 @@ translationKey: "news/fruehling-2019"
 ---
 Dopo l’abbondante pioggia del 4 aprile e la grande nevicata nella Svizzera tedesca fino in pianura, si sono rotti i germogli delle viti ed è iniziato lo sviluppo della foglia. Le precipitazioni erano necessarie, perché nei mesi da dicembre 2018 fino a marzo 2019 sono caduti a Sessa solo 100 mm di pioggia.
 
-![](/images/2019/04/Meteo-Daten-Sessa-1024x724.jpg)
+![](/images/news/2019/04/Meteo-Daten-Sessa-1024x724.jpg)
 
 Nei mesi invernali qui è sempre molto secco, la pioggia, da esperienza fatta, comincia a cadere al più presto in aprile e maggio. Nei mesi estivi solo pochi violenti temporali contribuiscono a formare abbondante pioggia, prima di allora soprattutto in ottobre o novembre seguono diversi giorni di precipitazioni.
-
-\
 
 I lavori invernali nel vigneto sono stati completati. La pausa è breve prima dei lavori primaverili. Tuttavia c’è abbastanza tempo per imbottigliare l’UNO e il DUE dell’annata 2016. Nel frattempo, il vino degli ultimi due anni matura in cantina nelle botti (2018) e nei barriques (2017).
 
