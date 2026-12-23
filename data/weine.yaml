@@ -40,7 +40,7 @@ gruppen:
     weine:
       - id: tre
         name: "TRE"
-        beschreibung: "Bianco della Svizzera Italiana IGT (Gewürztraminer/Completer/Sauvignon Blanc 2022)"
+        beschreibung: "Bianco della Svizzera Italiana IGT (Gewürztraminer/Completer/Sauvignon Blanc)"
         preis: 27.00
         inhalt: "75 cl"
       - id: sauvignon-blanc
